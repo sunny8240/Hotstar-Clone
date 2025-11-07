@@ -1,0 +1,251 @@
+/* Reset & Base */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+body {
+  font-family: 'Segoe UI', sans-serif;
+  background-color: #0f1014;
+  color: #fff;
+  overflow-x: hidden;
+  transition: background 0.5s ease;
+}
+
+/* Sidebar */
+.fixedBar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 80px;
+  height: 100vh;
+  background: linear-gradient(to bottom, #111, #222);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  z-index: 1000;
+  box-shadow: 2px 0 15px rgba(0, 0, 0, 0.5);
+  animation: slideIn 0.5s ease-out;
+}
+@keyframes slideIn {
+  from {
+    transform: translateX(-100%);
+  }
+  to {
+    transform: translateX(0);
+  }
+}
+.logo {
+  margin: 20px 0;
+}
+.logo-img {
+  width: 50px;
+  filter: brightness(150%);
+  animation: pulse 2s infinite ease-in-out;
+}
+@keyframes pulse {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.05); }
+}
+.navBar ul {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  align-items: center;
+}
+.navBar li {
+  text-align: center;
+  position: relative;
+  transition: transform 0.3s;
+}
+.navBar li:hover {
+  transform: scale(1.15);
+}
+.navBar img {
+  width: 30px;
+  transition: 0.4s ease-in-out;
+}
+.navBar img:hover {
+  filter: drop-shadow(0 0 10px #2e4fd4) drop-shadow(0 0 15px #77ed62);
+}
+.navBar p {
+  display: none;
+  position: absolute;
+  top: 35px;
+  font-size: 13px;
+  background: rgba(0,0,0,0.7);
+  padding: 4px 8px;
+  border-radius: 4px;
+}
+.navBar li:hover p {
+  display: inline;
+}
+
+/* Animated Search Bar */
+
+.searchBar {
+  margin-left: 120px;
+  margin-top: 50px;
+  width: 55vw;
+  height: 60px;
+  border-radius: 50px;
+  background: linear-gradient(to right, #fff, #ccc);
+  display: flex;
+  align-items: center;
+  padding: 0 20px;
+  box-shadow: 0 0 15px #444;
+  transition: box-shadow 0.4s ease-in-out, transform 0.3s ease;
+  position: relative;
+  border: 2px solid transparent;
+  animation: fadeIn 1s ease-in-out;
+} 
+
+.searchBar:focus-within {
+  box-shadow: 0 0 25px #77ed62, 0 0 40px #2e4fd4;
+  transform: scale(1.02);
+  border-color: #2e4fd4;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(-10px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+.searchBar .icon {
+  font-size: 24px;
+  color: #000;
+  margin-right: 12px;
+}
+.searchBar input {
+  flex: 1;
+  height: 100%;
+  font-size: 18px;
+  border: none;
+  background: transparent;
+  color: #000;
+  outline: none;
+  padding-left: 10px;
+} 
+
+/* Trending Section */
+.trendSection {
+  margin-left: 120px;
+  margin-top: 60px;
+  padding: 0 30px;
+}
+.trendSection h2 {
+  font-size: 26px;
+  margin-bottom: 20px;
+  animation: fadeInDown 1s ease;
+}
+@keyframes fadeInDown {
+  from {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+.trendRow {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+  gap: 20px;
+}
+.card {
+  height: 220px;
+  background: linear-gradient(135deg, #1c1c1c, #2b2b2b);
+  border-radius: 12px;
+  border: 1px solid #444;
+  transition: transform 0.4s ease, box-shadow 0.4s;
+}
+.card:hover {
+  transform: scale(1.08);
+  box-shadow: 0 0 20px rgba(255,255,255,0.3);
+}
+
+/* Footer */
+.footerPage {
+  margin-top: 100px;
+  padding: 40px 20px 10px;
+  margin-left: 95px;
+  background: #111;
+  color: #fff;
+}
+.upPage {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-around;
+  text-align: center;
+  padding-bottom: 30px;
+}
+.upPage > div {
+  flex: 1;
+  min-width: 160px;
+  padding: 10px;
+}
+.upPage h4 {
+  font-size: 16px;
+  margin-bottom: 10px;
+}
+.upPage a {
+  color: #fff;
+  text-decoration: none;
+  font-size: 14px;
+  transition: color 0.3s ease;
+  display: block;
+}
+.upPage a:hover {
+  color: #77ed62;
+}
+.downPage {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-top: 20px;
+  border-top: 1px solid #444;
+}
+.poContainer {
+  font-size: 14px;
+}
+.poContainer a {
+  color: #ccc;
+  text-decoration: none;
+  margin: 0 5px;
+}
+.poContainer a:hover {
+  color: #fff;
+}
+.store img {
+  height: 40px;
+  margin-left: 10px;
+  filter: grayscale(1);
+  transition: filter 0.3s;
+}
+.store img:hover {
+  filter: grayscale(0) brightness(1.2);
+}
+
+/* Responsive */
+@media screen and (max-width: 768px) {
+  .fixedBar {
+    flex-direction: row;
+    height: auto;
+    width: 100%;
+    padding: 10px;
+  }
+  .navBar ul {
+    flex-direction: row;
+    gap: 10px;
+  }
+  .searchBar,
+  .trendSection {
+    margin-left: 10px;
+    width: 90vw;
+  }
+  .trendRow {
+    grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+  }
+}

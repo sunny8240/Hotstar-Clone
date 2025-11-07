@@ -1,0 +1,254 @@
+/* Reset and Base */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+body {
+  font-family: 'Segoe UI', sans-serif;
+  background-color: #0f1014;
+  color: white;
+  overflow-x: hidden;
+}
+
+/* Sidebar */
+.sidebar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 70px;
+  height: 100vh;
+  background: linear-gradient(180deg, #0f0f0f, #1e1e1e);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding-top: 20px;
+  z-index: 100;
+  transition: width 0.3s ease;
+}
+
+.sidebar:hover {
+  width: 200px;
+}
+
+.logo img {
+  width: 40px;
+  animation: pulseLogo 2s infinite ease-in-out;
+  transition: transform 0.3s ease;
+}
+
+.logo:hover img {
+  transform: scale(1.1);
+}
+.sidebar:hover .logo img {
+  animation: spinLogo 0.6s ease-in-out forwards;
+}
+
+@keyframes spinLogo {
+  from { transform: scale(1) rotate(0deg); }
+  to { transform: scale(1.1) rotate(360deg); }
+}
+
+/* Navigation */
+.nav ul {
+  list-style: none;
+  padding: 0;
+  width: 100%;
+}
+
+.nav li {
+  margin: 20px 0;
+}
+
+.nav a {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  color: white;
+  padding: 10px 15px;
+  text-decoration: none;
+  transition: all 0.3s ease;
+  position: relative;
+  overflow: hidden;
+}
+
+.nav a span {
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+
+.sidebar:hover .nav a span {
+  opacity: 1;
+}
+
+.nav a::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(120deg, #00ffcc, #1e90ff);
+  transition: left 0.4s ease;
+  z-index: 0;
+}
+
+.nav a:hover::before {
+  left: 0;
+}
+
+.nav a:hover {
+  color: black;
+}
+
+.nav a > * {
+  position: relative;
+  z-index: 1;
+}
+
+.nav img {
+  width: 24px;
+  transition: transform 0.3s ease;
+}
+
+.nav a:hover img {
+  transform: scale(1.2) rotate(10deg);
+}
+
+/* Sporty Logo Animation */
+@keyframes pulseLogo {
+  0% { transform: scale(1); }
+  50% { transform: scale(1.1); filter: drop-shadow(0 0 8px lime); }
+  100% { transform: scale(1); }
+}
+
+
+
+/* Hero Section */
+.hero {
+  position: relative;
+  height: 100vh;
+  margin-left: 70px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.bg-video {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.overlay {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(to right, rgba(0, 0, 0, 0.7), rgba(15, 16, 20, 0.4));
+}
+.hero-content {
+  position: relative;
+  z-index: 1;
+  text-align: center;
+  animation: fadeIn 2s ease-in-out;
+}
+.hero-content h1 {
+  font-size: 3rem;
+  margin-bottom: 20px;
+}
+.watch-now {
+  padding: 15px 30px;
+  font-size: 1.2rem;
+  background: linear-gradient(to right, #3f87f5, #f536a3);
+  border: none;
+  border-radius: 8px;
+  color: white;
+  cursor: pointer;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+.watch-now:hover {
+  transform: scale(1.05);
+  box-shadow: 0 0 20px white;
+}
+
+/* Movie Sections */
+.main-content {
+  margin-left: 70px;
+  padding: 40px 30px;
+}
+.section-title {
+  font-size: 1.8rem;
+  margin: 30px 0 15px 10px;
+  border-left: 4px solid aqua;
+  padding-left: 10px;
+}
+.card-row {
+  display: flex;
+  overflow-x: auto;
+  gap: 20px;
+  padding: 10px;
+}
+.card {
+  min-width: 300px;
+  height: 180px;
+  border-radius: 15px;
+  background: linear-gradient(145deg, #444, #111);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+.card:hover {
+  transform: scale(1.05);
+  box-shadow: 0 0 20px #fff;
+}
+.card-row::-webkit-scrollbar {
+  display: none;
+}
+
+/* Footer */
+.footer {
+  background-color: #1a1a1a;
+  padding: 40px 30px 20px;
+  margin-left: 70px;
+}
+.footer-columns {
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  margin-bottom: 30px;
+}
+.footer-columns h3 {
+  margin-bottom: 10px;
+}
+.footer-columns a {
+  display: block;
+  color: white;
+  text-decoration: none;
+  margin: 5px 0;
+}
+.footer-columns a:hover {
+  text-decoration: underline;
+  color: aqua;
+}
+.footer-bottom {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.store-icons img {
+  width: 60px;
+  margin-left: 15px;
+}
+
+/* Animations */
+@keyframes fadeIn {
+  0% { opacity: 0; transform: translateY(-20px); }
+  100% { opacity: 1; transform: translateY(0); }
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .sidebar { width: 60px; }
+  .hero-content h1 { font-size: 2rem; }
+  .watch-now { font-size: 1rem; padding: 10px 20px; }
+  .card { min-width: 220px; height: 140px; }
+  .main-content { padding: 20px; }
+  .footer-columns { flex-direction: column; gap: 20px; }
+}
